@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brew Haven Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f8f5f2;
+      color:#222;
+    }
+
+    header{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.6);
+      backdrop-filter:blur(8px);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#fff;
+    }
+
+    .logo span{
+      color:#d4a373;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#fff;
+      margin-left:30px;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav a:hover{
+      color:#d4a373;
+    }
+
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1400&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      padding:0 8%;
+      color:#fff;
+    }
+
+    .hero-content{
+      max-width:600px;
+    }
+
+    .hero h1{
+      font-size:65px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+      color:#d4a373;
+    }
+
+    .hero p{
+      font-size:18px;
+      line-height:1.7;
+      margin-bottom:30px;
+      color:#f1f1f1;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 32px;
+      background:#d4a373;
+      color:#fff;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#b07d4f;
+      transform:translateY(-3px);
+    }
+
+    .features{
+      padding:100px 8%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      background:#fff;
+    }
+
+    .card{
+      background:#f8f5f2;
+      padding:35px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card h3{
+      margin:20px 0 10px;
+      color:#6f4e37;
+    }
+
+    .card p{
+      color:#555;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    .menu{
+      padding:100px 8%;
+      text-align:center;
+    }
+
+    .section-title{
+      font-size:40px;
+      margin-bottom:15px;
+      color:#6f4e37;
+    }
+
+    .section-subtitle{
+      color:#666;
+      margin-bottom:50px;
+    }
+
+    .menu-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .menu-item{
+      background:#fff;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .menu-item:hover{
+      transform:scale(1.03);
+    }
+
+    .menu-item img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .menu-content{
+      padding:20px;
+    }
+
+    .menu-content h4{
+      font-size:24px;
+      color:#6f4e37;
+      margin-bottom:10px;
+    }
+
+    .menu-content p{
+      color:#666;
+      font-size:14px;
+      margin-bottom:15px;
+    }
+
+    .price{
+      color:#d4a373;
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .about{
+      padding:100px 8%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:50px;
+      align-items:center;
+      background:#fff;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:25px;
+    }
+
+    .about-text h2{
+      font-size:45px;
+      color:#6f4e37;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      color:#555;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    footer{
+      background:#1d1d1d;
+      color:#fff;
+      text-align:center;
+      padding:30px;
+    }
+
+    footer p{
+      color:#bbb;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .section-title{
+        font-size:32px;
+      }
+
+      .about-text h2{
+        font-size:34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Brew<span>Haven</span></div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Menu</a>
+      <a href="#">About</a>
+      <a href="#">Shop</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Fresh Coffee In <span>Every Sip</span></h1>
+
+      <p>
+        Experience rich flavors, premium beans, and cozy vibes at Brew Haven.
+        Crafted with passion for true coffee lovers.
+      </p>
+
+      <a href="#" class="btn">Order Now</a>
+    </div>
+  </section>
+
+  <section class="features">
+
+    <div class="card">
+      <h3>Premium Beans</h3>
+      <p>
+        We use freshly roasted premium-quality coffee beans from around the world.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Freshly Brewed</h3>
+      <p>
+        Every cup is brewed fresh with perfect aroma and authentic taste.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Cozy Atmosphere</h3>
+      <p>
+        Relax, work, or hang out with friends in our modern coffee space.
+      </p>
+    </div>
+
+  </section>
+
+  <section class="menu">
+
+    <h2 class="section-title">Popular Coffee</h2>
+    <p class="section-subtitle">
+      Taste the best handcrafted coffee drinks
+    </p>
+
+    <div class="menu-container">
+
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="menu-content">
+          <h4>Cappuccino</h4>
+          <p>Rich espresso with creamy steamed milk foam.</p>
+          <div class="price">$8.99</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="menu-content">
+          <h4>Latte</h4>
+          <p>Smooth milk coffee with balanced espresso flavor.</p>
+          <div class="price">$10.99</div>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="menu-content">
+          <h4>Espresso</h4>
+          <p>Strong and bold coffee shot for real coffee lovers.</p>
+          <div class="price">$6.99</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="about">
+
+    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1200&auto=format&fit=crop" alt="">
+
+    <div class="about-text">
+      <h2>Why Choose Brew Haven?</h2>
+
+      <p>
+        At Brew Haven, we believe coffee is more than just a drink —
+        it’s an experience. From carefully selected beans to artistic brewing,
+        every detail matters.
+      </p>
+
+      <p>
+        Join us for a warm atmosphere, delicious coffee, and unforgettable moments.
+      </p>
+
+      <a href="#" class="btn">Learn More</a>
+    </div>
+
+  </section>
+
+  <footer>
+    <h2>Brew Haven Coffee</h2>
+    <p>© 2026 All Rights Reserved | Designed With ❤️</p>
+  </footer>
+
+</body>
+</html>
